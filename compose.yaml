@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    container_name: fastapi_bn
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      - ENV=development
+    restart: unless-stopped
+    depends_on:
+      - db
+ 
+  db:
+    image: postgres:15-alpine
+    container_name: fastapi_ln
+    ports:
+      - "5433:5433"
+    environment:
+      POSTGRES_USER: related
+      POSTGRES_PASSWORD: java7834
+      POSTGRES_DB: fastapi
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+ 
+volumes:
+  postgres_data:
+ 
